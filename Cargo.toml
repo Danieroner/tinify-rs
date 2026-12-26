@@ -1,8 +1,9 @@
 [package]
 name = "tinify-rs"
-version = "1.4.2"
-edition = "2021"
-description = "A Rust client for the Tinify API"
+version = "2.0.0"
+edition = "2024"
+rust-version = "1.85"
+description = "A modern Rust client for the Tinify API (TinyPNG / TinyJPG)"
 authors = ["The tinify-rs Developers"]
 license = "MIT"
 readme = "README.md"
@@ -12,23 +13,70 @@ homepage = "https://github.com/Danieroner/tinify-rs"
 keywords = ["tinify", "tinypng", "tinyjpg", "compress", "optimize"]
 categories = ["compression", "multimedia::images"]
 
-[dependencies]
-reqwest = { version = "0.11.11", features = ["blocking"] }
-tokio = { version = "1", features = ["full"], optional = true}
-serde = { version = "1.0.149", default-features = false, features = ["derive"] }
-serde_json = { version = "1.0.89", default-features = false, features = ["alloc"] }
-serde_derive = "1.0.149"
-url = "2.5.0"
-
-[dev-dependencies]
-dotenv = "0.15.0"
-imagesize = "0.10.1"
-assert_matches = "1.5.0"
-
 [lib]
 name = "tinify"
-path = "./src/lib.rs"
-doctest = false
+path = "src/lib.rs"
 
 [features]
+default = ["async", "rustls"]
 async = ["dep:tokio"]
+blocking = ["reqwest/blocking"]
+rustls = ["reqwest/rustls"]
+native-tls = ["reqwest/native-tls"]
+
+[dependencies]
+reqwest = { version = "0.13", default-features = false, features = ["charset", "http2", "json", "system-proxy"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["fs", "time"], optional = true }
+url = "2"
+
+[dev-dependencies]
+dotenvy = "0.15"
+imagesize = "0.15"
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+
+[[example]]
+name = "async_optimize"
+required-features = ["async"]
+
+[[example]]
+name = "async_resize"
+required-features = ["async"]
+
+[[example]]
+name = "async_convert_transform"
+required-features = ["async"]
+
+[[example]]
+name = "async_preserve_metadata"
+required-features = ["async"]
+
+[[example]]
+name = "async_store_s3"
+required-features = ["async"]
+
+[[example]]
+name = "async_store_gcs"
+required-features = ["async"]
+
+[[example]]
+name = "blocking_optimize"
+required-features = ["blocking"]
+
+[[example]]
+name = "blocking_resize"
+required-features = ["blocking"]
+
+[[example]]
+name = "blocking_convert_transform"
+required-features = ["blocking"]
