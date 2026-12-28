@@ -9,7 +9,7 @@
   </a>
 </p>
 
-A modern Rust 2024 client for the [Tinify API](https://tinypng.com/developers/reference), used by [TinyPNG](https://tinypng.com) and [TinyJPG](https://tinyjpg.com).
+A modern Rust client for the [Tinify API](https://tinypng.com/developers/reference), used by [TinyPNG](https://tinypng.com) and [TinyJPG](https://tinyjpg.com).
 
 ## Features
 
